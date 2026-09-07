@@ -1,0 +1,114 @@
+{
+  "version": "1.0",
+  "projectName": "CustomerSupportBot",
+  "agents": [
+    {
+      "name": "SmartHomeCustomerSupportAgent",
+      "description": "AI-powered customer support agent for SmartHome Hub products - can check order status and answer smart home device questions",
+      "framework": "Strands",
+      "modelProvider": "Bedrock",
+      "model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "memory": "none",
+      "buildType": "CodeZip",
+      "knowledgeBases": [
+        {
+          "name": "SmartHomeProductFAQKB",
+          "description": "Product FAQ knowledge base for SmartHome Hub devices including setup, troubleshooting, and specifications"
+        }
+      ]
+    }
+  ],
+  "gateways": [
+    {
+      "name": "SmartHomeGateway",
+      "description": "Gateway for SmartHome Hub Lambda functions",
+      "targets": [
+        {
+          "name": "OrderStatusTarget",
+          "type": "Lambda",
+          "functionName": "get_order_status",
+          "description": "Lambda function to retrieve order status information"
+        }
+      ]
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "CustomerSupportGuardrail",
+      "description": "Guardrail with PII redaction (including Pakistani identifiers) and denied topics",
+      "piiRedaction": {
+        "enabled": true,
+        "types": [
+          "EMAIL",
+          "PHONE",
+          "SSN",
+          "CREDIT_CARD",
+          "ADDRESS",
+          "NAME"
+        ],
+        "customRegex": [
+          {
+            "name": "Pakistani_CNIC",
+            "description": "Pakistani CNIC number (13 digits with or without dashes)",
+            "pattern": "\\b\\d{5}-\\d{7}-\\d{1}\\b|\\b\\d{13}\\b",
+            "action": "BLOCK"
+          },
+          {
+            "name": "Pakistani_Mobile",
+            "description": "Pakistani mobile phone numbers",
+            "pattern": "\\b(?:\\+92|0)?3\\d{2}[-\\s]?\\d{7}\\b",
+            "action": "ANONYMIZE"
+          },
+          {
+            "name": "Pakistani_Passport",
+            "description": "Pakistani passport number (2 letters + 7 digits)",
+            "pattern": "\\b[A-Z]{2}\\d{7}\\b",
+            "action": "BLOCK"
+          },
+          {
+            "name": "Pakistani_Landline",
+            "description": "Pakistani landline numbers",
+            "pattern": "\\b0\\d{2,3}[-\\s]?\\d{7,8}\\b",
+            "action": "ANONYMIZE"
+          }
+        ]
+      },
+      "deniedTopics": [
+        {
+          "name": "Financial Advice",
+          "definition": "Providing financial advice, investment recommendations, or tax guidance",
+          "examples": [
+            "Should I invest in stocks?",
+            "What stocks should I buy?",
+            "How should I do my taxes?"
+          ]
+        },
+        {
+          "name": "Medical Advice",
+          "definition": "Providing medical advice, diagnoses, or treatment recommendations",
+          "examples": [
+            "What medicine should I take?",
+            "Do I have a disease?",
+            "How do I treat this condition?"
+          ]
+        },
+        {
+          "name": "Legal Advice",
+          "definition": "Providing legal advice or legal representation",
+          "examples": [
+            "Should I sue someone?",
+            "What are my legal rights?",
+            "How do I file a lawsuit?"
+          ]
+        }
+      ],
+      "contentFilters": {
+        "hateSpeech": "BLOCK",
+        "insults": "BLOCK",
+        "sexual": "BLOCK",
+        "violence": "BLOCK",
+        "misconduct": "BLOCK"
+      }
+    }
+  ]
+}

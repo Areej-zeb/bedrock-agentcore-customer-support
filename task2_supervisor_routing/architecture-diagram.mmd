@@ -1,0 +1,29 @@
+flowchart TD
+    Customer(["Customer message"]) --> GIn{{"apply_guardrail<br/>source=INPUT"}}
+    GIn -- blocked --> Decline1["Return decline<br/>(supervisor never called)"]
+    GIn -- clean / PII redacted --> Supervisor
+
+    Supervisor["Supervisor<br/>Converse + forced tool-choice<br/>route_request(destinations[], reasoning, confidence)"]
+
+    Supervisor -->|destinations includes order_agent| OrderAgent
+    Supervisor -->|destinations includes returns_agent| ReturnsAgent
+    Supervisor -->|destinations is empty| CannotHelp["Fixed decline message<br/>(OUTPUT guardrail skipped -<br/>static string, nothing to screen)"]
+
+    OrderAgent["Order Sub-Agent<br/>Converse tool-use loop"] --> OrderLambda[("AWS Lambda<br/>week9_t1_areej<br/>(reused from Task 1)")]
+    ReturnsAgent["Returns Sub-Agent<br/>Converse tool-use loop"] --> ReturnsLambda[("AWS Lambda<br/>week9_t2_returns_areej<br/>(new - requires owner/environment tags)")]
+
+    OrderLambda --> Merge["Combine replies<br/>(one section per destination selected -<br/>each sub-agent answers only its own part)"]
+    ReturnsLambda --> Merge
+
+    Merge --> GOut{{"apply_guardrail<br/>source=OUTPUT"}}
+    GOut --> Reply(["Reply to customer"])
+    Decline1 --> Reply
+    CannotHelp --> Reply
+
+    classDef aws fill:#dbeafe,stroke:#1e40af,color:#1e3a5f;
+    classDef guard fill:#fee2e2,stroke:#991b1b,color:#7f1d1d;
+    classDef decision fill:#f3f4f6,stroke:#374151,color:#111827;
+
+    class OrderLambda,ReturnsLambda aws;
+    class GIn,GOut guard;
+    class Supervisor,OrderAgent,ReturnsAgent,Merge decision;

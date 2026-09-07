@@ -1,0 +1,72 @@
+{
+  "name": "get_order_status",
+  "description": "Retrieves the current status and details of a customer's order using their order ID. Returns information including order status, items ordered, shipping address, tracking number (if available), and estimated/actual delivery dates.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Input parameters for retrieving order status",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "The unique order identifier in format ORD-XXXX (e.g., ORD-1001). This is provided to customers in their order confirmation email.",
+        "pattern": "^ORD-\\d{4}$"
+      }
+    },
+    "required": ["order_id"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "Order status information",
+    "properties": {
+      "statusCode": {
+        "type": "integer",
+        "description": "HTTP status code (200 for success, 404 for not found, 400 for bad request, 500 for error)"
+      },
+      "order_id": {
+        "type": "string",
+        "description": "The order ID"
+      },
+      "status": {
+        "type": "string",
+        "description": "Current order status",
+        "enum": ["Processing", "Shipped", "In Transit", "Delivered", "Cancelled"]
+      },
+      "order_date": {
+        "type": "string",
+        "description": "Date when order was placed (YYYY-MM-DD format)"
+      },
+      "items": {
+        "type": "array",
+        "description": "List of items in the order",
+        "items": {
+          "type": "object",
+          "properties": {
+            "product_name": {"type": "string"},
+            "quantity": {"type": "integer"},
+            "price": {"type": "number"}
+          }
+        }
+      },
+      "total_amount": {
+        "type": "string",
+        "description": "Total order amount in USD"
+      },
+      "tracking_number": {
+        "type": "string",
+        "description": "Shipping tracking number (if order has shipped)"
+      },
+      "estimated_delivery": {
+        "type": "string",
+        "description": "Estimated delivery date (YYYY-MM-DD format)"
+      },
+      "message": {
+        "type": "string",
+        "description": "Human-readable status message"
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if request failed"
+      }
+    },
+    "required": ["statusCode"]
+  }
+}

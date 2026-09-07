@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "task2-supervisor-ui",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m", "streamlit", "run", "task2_supervisor_routing/app.py",
+        "--server.port", "8502",
+        "--server.headless", "true"
+      ],
+      "port": 8502
+    }
+  ]
+}

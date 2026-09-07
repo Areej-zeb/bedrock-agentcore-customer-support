@@ -1,0 +1,16 @@
+[
+  {
+    "name": "get_order_status",
+    "description": "Retrieves the current status of a customer order by order ID. Returns order details including status, items, shipping info, and estimated delivery.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order ID in format ORD-XXXX (e.g., ORD-1001)"
+        }
+      },
+      "required": ["order_id"]
+    }
+  }
+]
