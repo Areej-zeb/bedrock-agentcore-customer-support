@@ -232,7 +232,7 @@ Payment method returns generic text ("Credit Card") instead of masked numbers to
 
 **Name**: `SmartHomeHub-Product-FAQ-areej`  
 **KB ID**: `BB76EOMJ6Q`  
-**Embeddings Model**: Amazon Titan Embeddings G1 - Text  
+**Embeddings Model**: Amazon Titan Embeddings v2 - Text  
 **Vector Store**: Managed (serverless)
 
 ![Knowledge Base Overview](ssw9/Screenshot%202026-09-07%20135923.png)
