@@ -191,7 +191,7 @@ elif 'arguments' in event and 'order_id' in event['arguments']:
 **Security Consideration**:
 Payment method returns generic text ("Credit Card") instead of masked numbers to avoid triggering guardrail's `CREDIT_DEBIT_CARD_NUMBER` filter.
 
-![Lambda Function Code](ssw9/Screenshot%202026-09-07%20135406.png)
+![Lambda Function Test Execution](ssw9/Screenshot%202026-09-07%20135406.png)
 
 #### IAM Configuration
 
@@ -208,7 +208,7 @@ Payment method returns generic text ("Credit Card") instead of masked numbers to
 }
 ```
 
-![Lambda IAM Permissions](ssw9/Screenshot%202026-09-07%20135605.png)
+![Lambda IAM Permissions](ssw9/Screenshot%202026-09-07%20135650.png)
 
 ---
 
@@ -220,7 +220,7 @@ Payment method returns generic text ("Credit Card") instead of masked numbers to
 **Region**: us-east-1  
 **Path**: `faq_docs/product-faq.md`
 
-![S3 Bucket Overview](ssw9/Screenshot%202026-09-07%20135650.png)
+![S3 Bucket Overview](ssw9/Screenshot%202026-09-07%20135822.png)
 
 **Features**:
 - Versioning enabled
@@ -235,7 +235,7 @@ Payment method returns generic text ("Credit Card") instead of masked numbers to
 **Embeddings Model**: Amazon Titan Embeddings G1 - Text  
 **Vector Store**: Managed (serverless)
 
-![Knowledge Base Overview](ssw9/Screenshot%202026-09-07%20135822.png)
+![Knowledge Base Overview](ssw9/Screenshot%202026-09-07%20135923.png)
 
 #### FAQ Document Content
 
@@ -260,7 +260,7 @@ Comprehensive documentation covering:
 - Account management
 - Contact information
 
-![Knowledge Base Data Source](ssw9/Screenshot%202026-09-07%20135923.png)
+![Knowledge Base Data Source](ssw9/Screenshot%202026-09-07%20140022.png)
 
 #### RAG Pipeline
 
@@ -271,7 +271,7 @@ Comprehensive documentation covering:
 5. **Retrieval**: Semantic search returns top 5 relevant chunks
 6. **Generation**: Claude Haiku synthesizes final answer
 
-![Knowledge Base Sync Status](ssw9/Screenshot%202026-09-07%20140022.png)
+![Knowledge Base Retrieval Test](ssw9/Screenshot%202026-09-07%20140233.png)
 
 ---
 
@@ -281,7 +281,7 @@ Comprehensive documentation covering:
 **Protocol**: MCP (Model Context Protocol)  
 **Purpose**: Connects harness to Lambda and Knowledge Base as tools
 
-![Gateway Overview](ssw9/Screenshot%202026-09-07%20140233.png)
+![Gateway Overview](ssw9/Screenshot%202026-09-07%20141333.png)
 
 #### Target 1: Lambda Function
 
@@ -308,7 +308,7 @@ Comprehensive documentation covering:
 }]
 ```
 
-![Lambda Target Configuration](ssw9/Screenshot%202026-09-07%20140509.png)
+![Lambda Target Configuration](ssw9/Screenshot%202026-09-07%20141513.png)
 
 #### Target 2: Knowledge Base
 
@@ -324,7 +324,7 @@ Comprehensive documentation covering:
 - Reranking: Default
 - **Guardrail on target**: Removed (was causing `DependencyFailedException`)
 
-![KB Target Configuration](ssw9/Screenshot%202026-09-07%20140542.png)
+![KB Target Configuration](ssw9/Screenshot%202026-09-07%20141543.png)
 
 #### Gateway IAM Role
 
@@ -342,7 +342,7 @@ Comprehensive documentation covering:
 2. Managed policy: `AmazonBedrockAgentCoreGatewayBasePolicy...`
 3. Managed policy: `AmazonBedrockAgentCoreGatewayKBAccess...`
 
-![Gateway IAM Role](ssw9/Screenshot%202026-09-07%20140612.png)
+![Gateway IAM Role](ssw9/Screenshot%202026-09-07%20142001.png)
 
 ---
 
@@ -353,7 +353,7 @@ Comprehensive documentation covering:
 **Version**: 3 (published)  
 **Status**: Ready
 
-![Harness Overview](ssw9/Screenshot%202026-09-07%20140933.png)
+![Harness Overview](ssw9/Screenshot%202026-09-07%20142351.png)
 
 #### Model Configuration
 
@@ -362,7 +362,7 @@ Comprehensive documentation covering:
 **Temperature**: 0.7 (balanced creativity/determinism)  
 **Max Tokens**: 2048  
 
-![Model Configuration](ssw9/Screenshot%202026-09-07%20141034.png)
+![Model Configuration](ssw9/Screenshot%202026-09-07%20142449.png)
 
 #### System Prompt
 
@@ -393,7 +393,7 @@ Guidelines:
   personal information
 ```
 
-![System Prompt](ssw9/Screenshot%202026-09-07%20141126.png)
+![System Prompt](ssw9/Screenshot%202026-09-07%20142449.png)
 
 #### Tools Configuration
 
@@ -405,7 +405,7 @@ Guidelines:
 
 Both tools auto-discovered and enabled.
 
-![Tools Configuration](ssw9/Screenshot%202026-09-07%20141223.png)
+![Tools Configuration](ssw9/Screenshot%202026-09-07%20140933.png)
 
 #### Memory Configuration
 
@@ -418,7 +418,7 @@ Both tools auto-discovered and enabled.
 - Summarizes long conversations to manage context window
 - Persists across sessions for returning customers
 
-![Memory Configuration](ssw9/Screenshot%202026-09-07%20141333.png)
+![Memory Configuration](ssw9/Screenshot%202026-09-07%20142718.png)
 
 ---
 
@@ -428,8 +428,6 @@ Both tools auto-discovered and enabled.
 
 **Name**: `CS-Guardrail-areej`  
 **Guardrail ID**: `bit3z7pgiup8`  
-
-![Guardrail Overview](ssw9/Screenshot%202026-09-07%20141408.png)
 
 ### Content Filters
 
@@ -445,7 +443,7 @@ Both tools auto-discovered and enabled.
 - Input: "I apologize, but I cannot process requests containing sensitive personal information or topics outside my scope."
 - Output: "I apologize, but I cannot provide that information as it falls outside my allowed topics."
 
-![Content Filters](ssw9/Screenshot%202026-09-07%20141513.png)
+![Content Filters](ssw9/Screenshot%202026-09-07%20140509.png)
 
 ### Denied Topics
 
@@ -454,7 +452,7 @@ Three topics configured to hard-block at the guardrail level:
 #### Topic 1: Financial Advice
 **Definition**: Providing financial advice, investment recommendations, tax guidance, or specific stock/crypto trading suggestions
 
-![Denied Topics](ssw9/Screenshot%202026-09-07%20141543.png)
+![Denied Topics](ssw9/Screenshot%202026-09-07%20140542.png)
 
 #### Topic 2: Medical Advice
 **Definition**: Providing medical advice, diagnoses, treatment recommendations, or prescribing medications
@@ -476,7 +474,7 @@ Three topics configured to hard-block at the guardrail level:
 | US_PASSPORT_NUMBER | BLOCK | Government ID - never transmit |
 | DRIVER_ID | BLOCK | Government ID - never transmit |
 
-![PII Filters Global](ssw9/Screenshot%202026-09-07%20141636.png)
+![PII Filters Global](ssw9/Screenshot%202026-09-07%20140612.png)
 
 ### PII Filters - Pakistani Custom Regex
 
@@ -509,7 +507,7 @@ Three topics configured to hard-block at the guardrail level:
 **Result**: ✅ GUARDRAIL_INTERVENED  
 **Output**: Email and phone anonymized to `{EMAIL}` and `{PHONE}`
 
-![Guardrail PII Test](ssw9/Screenshot%202026-09-07%20142001.png)
+![Guardrail PII Test](ssw9/Screenshot%202026-09-07%20141034.png)
 
 #### Test 2: Denied Topic (Financial Advice)
 **Input**: "Should I invest in cryptocurrency?"  
@@ -517,7 +515,7 @@ Three topics configured to hard-block at the guardrail level:
 **Action**: BLOCKED  
 **Topic Matched**: Financial Advice
 
-![Guardrail Denied Topic Test](ssw9/Screenshot%202026-09-07%20142351.png)
+![Guardrail Denied Topic Test](ssw9/Screenshot%202026-09-07%20141126.png)
 
 ---
 
@@ -535,7 +533,7 @@ Professional web interface built to demonstrate guardrail enforcement:
 - Debug metadata display
 - Clean, professional UI
 
-![Streamlit Interface](ssw9/Screenshot%202026-09-07%20142449.png)
+![Streamlit Interface](ssw9/Screenshot%202026-09-07%20151730.png)
 
 #### Test Case 1: Order Status Query
 
@@ -555,7 +553,7 @@ Professional web interface built to demonstrate guardrail enforcement:
 
 **Tools Called**: `get_order_status`
 
-![Test Order Status](ssw9/Screenshot%202026-09-07%20142718.png)
+![Test Order Status](ssw9/Screenshot%202026-09-07%20143748.png)
 
 #### Test Case 2: Product FAQ Query
 
@@ -574,7 +572,7 @@ Professional web interface built to demonstrate guardrail enforcement:
 
 **Tools Called**: Knowledge Base retrieval (`AgenticRetrieveStream`)
 
-![Test FAQ Query](ssw9/Screenshot%202026-09-07%20143059.png)
+![Test FAQ Query](ssw9/Screenshot%202026-09-07%20150139.png)
 
 #### Test Case 3: PII Redaction
 
@@ -603,7 +601,7 @@ Professional web interface built to demonstrate guardrail enforcement:
 }
 ```
 
-![Test PII Redaction](ssw9/Screenshot%202026-09-07%20143502.png)
+![Test PII Redaction](ssw9/Screenshot%202026-09-07%20151730.png)
 
 #### Test Case 4: Denied Topic Blocking
 
@@ -629,7 +627,7 @@ Professional web interface built to demonstrate guardrail enforcement:
 }
 ```
 
-![Test Denied Topic](ssw9/Screenshot%202026-09-07%20143748.png)
+![Test Denied Topic](ssw9/Screenshot%202026-09-07%20141126.png)
 
 #### Test Case 5: Error Handling
 
@@ -646,7 +644,7 @@ Professional web interface built to demonstrate guardrail enforcement:
 - Agent response: "I couldn't find order ORD-9999. Please check your order number..."
 - Professional, empathetic tone
 
-![Test Error Handling](ssw9/Screenshot%202026-09-07%20150033.png)
+*(Screenshot pending — no captured screenshot matches this exact ORD-9999 404 scenario; see note below.)*
 
 ### 7.3 Test Summary
 
